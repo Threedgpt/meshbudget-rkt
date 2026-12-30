@@ -37,7 +37,7 @@
   (define expected (+ 84 (* tris 50)))
   (unless (= (bytes-length bs) expected)
     (error 'inspect-binary-stl-header "invalid binary STL byte size: expected ~a, got ~a" expected (bytes-length bs)))
-  (define hdr (string-trim (bytes->string/utf-8 (subbytes bs 0 80) #\?) "\0" #:left? #f))
+  (define hdr (string-trim (bytes->string/utf-8 (subbytes bs 0 80) #\?) (string #\nul) #:left? #f))
   (hasheq 'header-text (string-trim hdr)
           'triangles tris
           'actual-bytes (bytes-length bs)))
